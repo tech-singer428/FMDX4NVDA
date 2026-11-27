@@ -7,13 +7,15 @@ import { Worker } from 'node:worker_threads';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
-const { getTunerInfo, getPingTime } = require('../../tunerinfo.cjs');
+import fs from 'node:fs';
+import { getTunerInfo, getPingTime } from '../../tunerinfo.cjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
+// The worker files sit two folders up when running from source, and next to
+// this file when running the bundled release build.
+const WORKER_DIR = fs.existsSync(path.join(__dirname, 'rds-worker.cjs'))
+    ? __dirname
+    : path.resolve(__dirname, '..', '..');
 
 const THROTTLE_MS = 125;          // 8 commands / sec
 const RDS_REQUEST_MS = 500;
@@ -195,7 +197,7 @@ export class Connection extends EventEmitter {
 
     _openRdsWs() {
         // Spawn RDS worker
-        const workerPath = path.join(PROJECT_ROOT, 'rds-worker.cjs');
+        const workerPath = path.join(WORKER_DIR, 'rds-worker.cjs');
         try {
             this.rdsWorker = new Worker(workerPath);
             this.rdsWorker.on('message', (msg) => {
@@ -398,7 +400,7 @@ export class Connection extends EventEmitter {
             this.emit('audio', this.audioPlaying);
             return;
         }
-        const workerPath = path.join(PROJECT_ROOT, 'audio-worker.cjs');
+        const workerPath = path.join(WORKER_DIR, 'audio-worker.cjs');
         try {
             this.audioWorker = new Worker(workerPath, {
                 workerData: {

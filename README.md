@@ -18,7 +18,12 @@ The full list of commands is in [COMMANDS.txt](COMMANDS.txt). Type `h` in the pr
 ## Requirements
 
 - Windows 10 or 11. The windows use PowerShell and Windows Forms, which come with Windows.
-- [Node.js](https://nodejs.org/) 20 or newer.
+- [Node.js](https://nodejs.org/) 20 or newer. The easiest way to get it is:
+
+  ```
+  winget install OpenJS.NodeJS.LTS
+  ```
+
 - `ffplay` and `ffmpeg` on the PATH, for audio. The easiest way to get them is:
 
   ```
@@ -27,21 +32,20 @@ The full list of commands is in [COMMANDS.txt](COMMANDS.txt). Type `h` in the pr
 
 ## Install
 
-```
-git clone https://github.com/tech-singer428/FMDX4NVDA.git
-cd FMDX4NVDA
-npm install
-```
+1. Go to the [latest release](https://github.com/tech-singer428/FMDX4NVDA/releases/latest) and download the file named `FMDX4NVDA-` followed by the version number and `.zip`.
+2. Unzip it anywhere, for example into your Documents folder. It makes a folder called `FMDX4NVDA`.
+
+Nothing else needs installing. The libraries the program uses are already included.
 
 ## Run
 
-From the project folder:
+Open a command prompt in the `FMDX4NVDA` folder and type:
 
 ```
 fmdx-a
 ```
 
-or `npm start`. To run it from anywhere, put the project folder on your PATH, or run `npm install -g .` once.
+To run it from anywhere, add the `FMDX4NVDA` folder to your PATH.
 
 Options:
 
@@ -56,10 +60,25 @@ fmdx-a --help            print the help and exit
 
 Settings, the last server and the signal unit, are saved in `.fm-dx-console.json` in your user folder.
 
+## Running from source
+
+If you want to change the program, get the source code and its libraries instead:
+
+```
+git clone https://github.com/tech-singer428/FMDX4NVDA.git
+cd FMDX4NVDA
+npm install
+fmdx-a
+```
+
+To build the release zip yourself, run `npm run build`. It creates `dist\FMDX4NVDA-<version>.zip`.
+
 ## Credits and licence
 
 FMDX4NVDA is built on [fm-dx-console](https://github.com/bkram/fm-dx-console) by bkram. Its connection, audio, RDS decoding and tuner information code is used here, mostly unchanged. The user interface is new.
 
 Like fm-dx-console, this program is free software under the GNU General Public License, version 3 only. See [LICENSE](LICENSE).
+
+The release download also includes the libraries the program uses, from npm. Their licences are in `THIRD-PARTY-LICENSES.txt` in the download.
 
 This program comes with ABSOLUTELY NO WARRANTY. See sections 15 and 16 of the [LICENSE](LICENSE) for details.

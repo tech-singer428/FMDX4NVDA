@@ -9,18 +9,33 @@
   },
   "scripts": {
     "start": "node src/accessible.js",
-    "test": "node test/tunerinfo.test.cjs"
+    "test": "node test/tunerinfo.test.cjs",
+    "build": "node scripts/build.mjs"
   },
-  "keywords": ["fm-dx", "fm-dx-webserver", "radio", "fm", "dx", "accessibility", "screen-reader", "nvda"],
+  "keywords": [
+    "fm-dx",
+    "fm-dx-webserver",
+    "radio",
+    "fm",
+    "dx",
+    "accessibility",
+    "screen-reader",
+    "nvda"
+  ],
   "license": "GPL-3.0-only",
   "engines": {
     "node": ">=20"
   },
-  "os": ["win32"],
+  "os": [
+    "win32"
+  ],
   "dependencies": {
     "axios": "^1.18.0",
     "cheerio": "^1.0.0-rc.12",
     "minimist": "^1.2.8",
     "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
