@@ -1,0 +1,98 @@
+FM-DX Accessible command list
+
+How commands are entered now:
+Every command is typed and then Enter is pressed. Anything after the command word, separated by a space, is a value for that command.
+Pressing Enter on an empty line repeats the last command.
+A number, + or - can follow a command with or without a space: v70 and v 70 both work. Word values still need the space: unit dbm.
+Where a command has more than one name, the names are separated by commas, and any of them works.
+
+The action menu window
+Press Tab on an empty line, or F2, or type menu, to open it. It is a standard Windows tree, like the folder tree in Explorer, so NVDA handles it natively.
+Top level: Tuning, Listening, Information, Tuner settings, Servers, Announcements, General.
+    Up and Down: move. Right: open a group. Left: close it. A letter: jump to the next item starting with it.
+    Enter on a group: open or close it.
+    Enter on an action: do it. The window closes and the result is spoken in the console.
+    Items with choices (Antenna, Bandwidth, AGC, Signal unit): Enter opens the choices and lands on the current one, marked "current". Enter picks one.
+    Items that need a value (Frequency, Volume, raw command, server address): Enter opens a small box to type it. Enter confirms, Escape cancels.
+    Tuning steps are separate items: Tune up or down 0.1 MHz, 0.01 MHz and 1 MHz. Volume up 5 and Volume down 5 are items too.
+    Escape: close the window without doing anything.
+    The menu opens on the last action you chose.
+
+Tuning
+1. A number on its own, for example 98.5 or 985: tune to that frequency.
+2. t, tune, followed by a frequency, for example t 98.5: tune to that frequency.
+3. u, up: tune up 0.1 MHz. An optional step in MHz can follow, for example up 0.01 or up 1.
+4. d, down, dn: tune down 0.1 MHz. An optional step can follow, for example down 0.01.
+5. x: tune up 1 MHz.
+6. z: tune down 1 MHz.
+7. r, refresh: re-tune the current frequency.
+
+Listening
+8. p, play, stop: play or stop audio. All three names do the same thing and switch between playing and stopped.
+9. vol, v, volume: say the volume.
+10. vol followed by a number from 0 to 100, for example vol 50: set the volume.
+11. vol + and vol -: volume up or down by 5.
+12. + or =: volume up by 5.
+13. -: volume down by 5.
+14. mute, 0: set the volume to 0.
+15. level: say the audio peak level, left and right.
+
+Information
+16. s, status: frequency, station name, signal, stereo or mono, users, ping and audio state.
+17. ps: station name, PI code, long station name if any, and programme type.
+18. rt, text: RadioText lines, and the song title and artist if the station sends them.
+19. station, tx: transmitter name, location, distance, direction, power and polarisation.
+20. sig, signal: signal strength, and stereo or mono.
+21. rds, a: every RDS detail, one per line.
+22. info, server: server address, tuner name, type, description, antennas, bandwidth, iMS, EQ and AGC.
+23. watch: say the signal every 2 seconds. Type watch again to stop.
+
+Tuner settings
+24. ims, [: turn iMS on or off.
+25. eq, ]: turn EQ on or off.
+26. f, stereo, forced: turn forced stereo on or off.
+27. ant, antennas: list the antennas, numbered.
+28. y, antenna: switch to the next antenna.
+29. y followed by a number, for example y 2: switch to that antenna.
+30. bw, b, bandwidth: list the bandwidths, numbered.
+31. bw followed by a number, for example bw 3, or bw auto: set the bandwidth.
+32. agc, g: list the AGC modes, numbered.
+33. agc followed by a number, for example agc 2: set the AGC mode.
+34. unit: switch to the next signal unit, in the order dBf, dBuV, dBm.
+35. unit followed by dbf, dbuv or dbm: set that unit.
+36. cmd, c, followed by a raw command, for example cmd T98500: send it to the tuner.
+
+Servers
+37. servers, m, serverwin, win: open the server window. It starts on the server you are connected to.
+    Up and Down, Home and End, Page Up and Page Down: move through the list. A letter jumps to the next server starting with it.
+    Enter: connect. Escape: cancel.
+    Tab: moves to a search box that filters as you type (Down arrow goes back to the list), then an "Include offline servers" checkbox, then Connect and Cancel buttons.
+38. servers followed by search words, for example servers canada: open it already searched.
+39. servers all: open it with offline servers included. Search words can follow, for example servers all london.
+39a. list: the old text list in the console, 15 at a time. list canada and list all london work the same way.
+40. more, n: show the next 15 servers in the text list.
+41. connect, go, followed by a text list number, for example connect 2: connect to that server.
+42. connect followed by an address, for example connect host:8080: connect to that address.
+
+Announcements
+43. announce, ann: say which automatic announcements are on.
+44. announce on, announce off: turn all announcements on or off.
+45. announce followed by one type: turn that type on or off. The types are freq, ps, rt, station, stereo and conn.
+    freq: the new frequency after tuning.
+    ps: the station name, once per frequency.
+    rt: new RadioText, and the song title and artist.
+    station: the transmitter details.
+    stereo: changes between stereo and mono. This one is off by default.
+    conn: connected, connection lost and reconnected messages.
+
+General
+46. h, help, ?: list all commands.
+47. q, quit, exit: exit the program.
+
+Options when starting the program
+48. fmdx-a --url followed by an address: connect straight to that server.
+49. fmdx-a --auto-play: start audio as soon as it connects.
+50. fmdx-a --no-resume: show the server list instead of reconnecting to the last server.
+51. fmdx-a --quiet: start with all announcements off.
+52. fmdx-a --debug: print connection diagnostics.
+53. fmdx-a --help: print this help and exit.

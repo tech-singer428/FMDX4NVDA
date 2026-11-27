@@ -1,0 +1,26 @@
+{
+  "name": "fm-dx-accessible",
+  "version": "0.1.0",
+  "description": "Screen-reader friendly client for fm-dx-webserver FM tuners, built on fm-dx-console",
+  "type": "module",
+  "main": "src/accessible.js",
+  "bin": {
+    "fmdx-a": "src/accessible.js"
+  },
+  "scripts": {
+    "start": "node src/accessible.js",
+    "test": "node test/tunerinfo.test.cjs"
+  },
+  "keywords": ["fm-dx", "fm-dx-webserver", "radio", "fm", "dx", "accessibility", "screen-reader", "nvda"],
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=20"
+  },
+  "os": ["win32"],
+  "dependencies": {
+    "axios": "^1.18.0",
+    "cheerio": "^1.0.0-rc.12",
+    "minimist": "^1.2.8",
+    "ws": "^8.21.0"
+  }
+}
