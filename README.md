@@ -1,4 +1,4 @@
-# FM-DX Accessible
+# FMDX4NVDA
 
 A screen-reader friendly client for [fm-dx-webserver](https://github.com/NoobishSVK/fm-dx-webserver) FM tuners, for Windows.
 
@@ -28,8 +28,8 @@ The full list of commands is in [COMMANDS.txt](COMMANDS.txt). Type `h` in the pr
 ## Install
 
 ```
-git clone https://github.com/<your-account>/fm-dx-accessible.git
-cd fm-dx-accessible
+git clone https://github.com/tech-singer428/FMDX4NVDA.git
+cd FMDX4NVDA
 npm install
 ```
 
@@ -58,6 +58,6 @@ Settings, the last server and the signal unit, are saved in `.fm-dx-console.json
 
 ## Credits and licence
 
-FM-DX Accessible is built on [fm-dx-console](https://github.com/bkram/fm-dx-console) by bkram. Its connection, audio, RDS decoding and tuner information code is used here, mostly unchanged. The user interface is new.
+FMDX4NVDA is built on [fm-dx-console](https://github.com/bkram/fm-dx-console) by bkram. Its connection, audio, RDS decoding and tuner information code is used here, mostly unchanged. The user interface is new.
 
 Like fm-dx-console, this program is free software under the GNU General Public License, version 3 only. See [LICENSE](LICENSE).

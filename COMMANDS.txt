@@ -1,4 +1,4 @@
-FM-DX Accessible command list
+FMDX4NVDA command list
 
 How commands are entered now:
 Every command is typed and then Enter is pressed. Anything after the command word, separated by a space, is a value for that command.

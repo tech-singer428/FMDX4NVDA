@@ -1,5 +1,5 @@
 {
-  "name": "fm-dx-accessible",
+  "name": "fmdx4nvda",
   "version": "0.1.0",
   "description": "Screen-reader friendly client for fm-dx-webserver FM tuners, built on fm-dx-console",
   "type": "module",

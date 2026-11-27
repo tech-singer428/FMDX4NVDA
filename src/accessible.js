@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// FM-DX Accessible: a screen-reader friendly client for fm-dx-webserver.
+// FMDX4NVDA: a screen-reader friendly client for fm-dx-webserver.
 // Reuses the original Connection / audio / RDS code; replaces only the UI.
 // Every piece of output is a plain line of text. Nothing is redrawn, so
 // NVDA / JAWS / Orca read each new line once, in order.
@@ -15,7 +15,7 @@ import { showMenu } from './menuwindow.js';
 import { bandwidthProfile, AGC_OPTIONS, PTY_NAMES, RT_PLUS_LABELS } from './lib/profiles.js';
 
 const VERSION = '0.1.0';
-const USER_AGENT = `fm-dx-accessible/${VERSION}`;
+const USER_AGENT = `FMDX4NVDA/${VERSION}`;
 
 const argv = minimist(process.argv.slice(2), {
     string: ['url'],
@@ -916,7 +916,7 @@ rl.on('line', async (line) => {
 rl.on('close', () => { if (conn) conn.disconnect(); process.exit(0); });
 process.on('SIGINT', () => { if (conn) conn.disconnect(); process.exit(0); });
 
-say('FM-DX accessible console. Type h for help, press Tab for the menu, q to quit.');
+say('FMDX4NVDA. Type h for help, press Tab for the menu, q to quit.');
 let startUrl = null;
 if (argv.url) {
     startUrl = normalizeUrl(argv.url.includes('://') ? argv.url : `http://${argv.url}`);
