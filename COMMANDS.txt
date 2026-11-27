@@ -96,3 +96,5 @@ Options when starting the program
 51. fmdx-a --quiet: start with all announcements off.
 52. fmdx-a --debug: print connection diagnostics.
 53. fmdx-a --help: print this help and exit.
+
+This program comes with ABSOLUTELY NO WARRANTY. See sections 15 and 16 of the LICENSE for details.

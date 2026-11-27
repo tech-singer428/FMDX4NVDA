@@ -61,3 +61,5 @@ Settings, the last server and the signal unit, are saved in `.fm-dx-console.json
 FMDX4NVDA is built on [fm-dx-console](https://github.com/bkram/fm-dx-console) by bkram. Its connection, audio, RDS decoding and tuner information code is used here, mostly unchanged. The user interface is new.
 
 Like fm-dx-console, this program is free software under the GNU General Public License, version 3 only. See [LICENSE](LICENSE).
+
+This program comes with ABSOLUTELY NO WARRANTY. See sections 15 and 16 of the [LICENSE](LICENSE) for details.

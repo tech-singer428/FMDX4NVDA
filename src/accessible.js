@@ -807,6 +807,7 @@ function helpText() {
         out.push('', g);
         for (const [usage, desc] of lines) out.push(`  ${usage.padEnd(14)}${desc}`);
     }
+    out.push('', 'This program comes with ABSOLUTELY NO WARRANTY. See sections 15 and 16 of the LICENSE for details.');
     return out.join('\n') + '\n';
 }
 
